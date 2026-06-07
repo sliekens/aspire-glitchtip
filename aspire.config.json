@@ -1,0 +1,6 @@
+{
+  "appHost": {
+    "path": "GlitchTipDemo.AppHost/GlitchTipDemo.AppHost.csproj"
+  },
+  "channel": "stable"
+}

@@ -1,0 +1,42 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.0.0
+MinimumVisualStudioVersion = 17.8.0.0
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GlitchTipDemo.AppHost", "GlitchTipDemo.AppHost\GlitchTipDemo.AppHost.csproj", "{76EB6A1B-4937-484A-B6D1-5AA891A8EFF1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GlitchTipDemo.ServiceDefaults", "GlitchTipDemo.ServiceDefaults\GlitchTipDemo.ServiceDefaults.csproj", "{1A094099-E7A9-4420-968A-2C509127A3BD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GlitchTipDemo.ApiService", "GlitchTipDemo.ApiService\GlitchTipDemo.ApiService.csproj", "{680AEE16-765A-4FC3-AB25-879708D035FA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GlitchTipDemo.Web", "GlitchTipDemo.Web\GlitchTipDemo.Web.csproj", "{82C60398-25DB-4D22-A8D7-DD4DC689E1C0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{76EB6A1B-4937-484A-B6D1-5AA891A8EFF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76EB6A1B-4937-484A-B6D1-5AA891A8EFF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76EB6A1B-4937-484A-B6D1-5AA891A8EFF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76EB6A1B-4937-484A-B6D1-5AA891A8EFF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A094099-E7A9-4420-968A-2C509127A3BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A094099-E7A9-4420-968A-2C509127A3BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A094099-E7A9-4420-968A-2C509127A3BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A094099-E7A9-4420-968A-2C509127A3BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{680AEE16-765A-4FC3-AB25-879708D035FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{680AEE16-765A-4FC3-AB25-879708D035FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{680AEE16-765A-4FC3-AB25-879708D035FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{680AEE16-765A-4FC3-AB25-879708D035FA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82C60398-25DB-4D22-A8D7-DD4DC689E1C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82C60398-25DB-4D22-A8D7-DD4DC689E1C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82C60398-25DB-4D22-A8D7-DD4DC689E1C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82C60398-25DB-4D22-A8D7-DD4DC689E1C0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5AD6798C-47E7-4C49-909B-94275DE4E1EB}
+	EndGlobalSection
+EndGlobal
