@@ -22,12 +22,6 @@ public static class Extensions
     {
         return (TBuilder)builder.UseSentry(options =>
         {
-            UriBuilder uriBuilder = new(builder.GetSetting("GLITCHTIP_HTTP")!)
-            {
-                UserName = "23d68e9ad515492cb8f6e52ced95079e",
-                Path = "/1"
-            };
-            options.Dsn = uriBuilder.Uri.ToString();
             options.TracesSampleRate = 1;
             options.EnableLogs = true;
             options.AutoSessionTracking = false;
