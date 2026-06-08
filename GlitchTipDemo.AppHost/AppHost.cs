@@ -4,7 +4,6 @@ var cache = builder.AddRedis("cache");
 
 // GlitchTip parameters
 var secretKey = builder.AddParameter("glitchtip-secret-key", new GenerateParameterDefault(), secret: true);
-var glitchtipDomain = builder.AddParameter("glitchtip-domain", "http://glitchtip.dev.localhost");
 var defaultFromEmail = builder.AddParameter("glitchtip-from-email", "email@example.com");
 
 // GlitchTip resources
@@ -26,7 +25,6 @@ var glitchtip = builder.AddContainer("glitchtip", "glitchtip/glitchtip", "6")
     .WithEnvironment("VALKEY_URL", cache.Resource.UriExpression)
     .WithEnvironment("SECRET_KEY", secretKey)
     .WithEnvironment("EMAIL_URL", "consolemail://")
-    .WithEnvironment("GLITCHTIP_DOMAIN", glitchtipDomain)
     .WithEnvironment("DEFAULT_FROM_EMAIL", defaultFromEmail)
     .WithEnvironment("ENABLE_ADMIN", "False")
     .WithEnvironment("ENABLE_OPENAPI", "False")
@@ -38,11 +36,15 @@ var glitchtip = builder.AddContainer("glitchtip", "glitchtip/glitchtip", "6")
     )
     .WithVolume("glitchtip-uploads", "/code/uploads");
 
+var glitchhttp = glitchtip.GetEndpoint("http");
+glitchtip.WithEnvironment("GLITCHTIP_DOMAIN", glitchhttp);
 
 var apiService = builder.AddProject<Projects.GlitchTipDemo_ApiService>("apiservice")
+    .WithReference(glitchhttp)
     .WithHttpHealthCheck("/health");
 
 builder.AddProject<Projects.GlitchTipDemo_Web>("webfrontend")
+    .WithReference(glitchhttp)
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(cache)

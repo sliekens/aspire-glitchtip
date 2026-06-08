@@ -1,5 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.WithSentry();
+
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
 

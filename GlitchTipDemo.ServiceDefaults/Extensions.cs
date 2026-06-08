@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.ServiceDiscovery;
 using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
@@ -17,6 +17,22 @@ public static class Extensions
 {
     private const string HealthEndpointPath = "/health";
     private const string AlivenessEndpointPath = "/alive";
+
+    public static TBuilder WithSentry<TBuilder>(this TBuilder builder) where TBuilder : IWebHostBuilder
+    {
+        return (TBuilder)builder.UseSentry(options =>
+        {
+            UriBuilder uriBuilder = new(builder.GetSetting("GLITCHTIP_HTTP")!)
+            {
+                UserName = "23d68e9ad515492cb8f6e52ced95079e",
+                Path = "/1"
+            };
+            options.Dsn = uriBuilder.Uri.ToString();
+            options.TracesSampleRate = 1;
+            options.EnableLogs = true;
+            options.AutoSessionTracking = false;
+        });
+    }
 
     public static TBuilder AddServiceDefaults<TBuilder>(this TBuilder builder) where TBuilder : IHostApplicationBuilder
     {

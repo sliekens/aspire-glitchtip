@@ -3,6 +3,8 @@ using GlitchTipDemo.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.WithSentry();
+
 // Add service defaults & Aspire client integrations.
 builder.AddServiceDefaults();
 builder.AddRedisOutputCache("cache");
