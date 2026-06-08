@@ -1,7 +1,7 @@
 # GlitchTip + Aspire Integration Spike
 
 This document captures the design, implementation decisions, and pitfalls discovered while
-building a zero-config GlitchTip integration for .NET Aspire. The goal was end-to-end
+building a zero-config GlitchTip integration for Aspire. The goal was end-to-end
 automation: `aspire start` sets up GlitchTip with an org, team, and project and injects the
 DSN into dependent services — no manual steps, optional parameter overrides.
 
@@ -9,10 +9,10 @@ DSN into dependent services — no manual steps, optional parameter overrides.
 
 Three files implement the integration:
 
-| File | Role |
-|------|------|
-| `GlitchTipDemo.AppHost/GlitchTipSetup.cs` | Provisioning logic (four classes) |
-| `GlitchTipDemo.AppHost/AppHost.cs` | Wires provisioning into the Aspire resource graph |
+| File                                          | Role                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------ |
+| `GlitchTipDemo.AppHost/GlitchTipSetup.cs`     | Provisioning logic (four classes)                                  |
+| `GlitchTipDemo.AppHost/AppHost.cs`            | Wires provisioning into the Aspire resource graph                  |
 | `GlitchTipDemo.ServiceDefaults/Extensions.cs` | `WithSentry()` extension that configures the SDK from `Sentry:Dsn` |
 
 ---
@@ -66,6 +66,7 @@ POST /api/0/api-tokens/                 → exchanges session for Bearer token
 ```
 
 CSRF notes:
+
 - The initial `GET /session` returns HTTP 401 but still sets `csrftoken`. That is expected.
 - Django rotates `csrftoken` after a successful `signup` or `login`. The `CookieContainer`
   updates automatically. `GetCsrfToken()` must be called **after** the session call — not
@@ -216,6 +217,7 @@ aspire start
 ```
 
 The AppHost:
+
 1. Starts Postgres and Redis
 2. Starts GlitchTip and waits for its health check to pass
 3. Provisions admin user, org `demo`, team `demo`, project `demo`
