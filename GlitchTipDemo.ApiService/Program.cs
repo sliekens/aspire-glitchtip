@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.WithSentry();
@@ -27,6 +29,11 @@ app.MapGet("/", () => "API service is running. Navigate to /weatherforecast to s
 
 app.MapGet("/weatherforecast", () =>
 {
+    if (RandomNumberGenerator.GetInt32(0, 5) == 0)
+    {
+        throw new Exception("Something went wrong while fetching the weather forecast.");
+    }
+
     var forecast = Enumerable.Range(1, 5).Select(index =>
         new WeatherForecast
         (
